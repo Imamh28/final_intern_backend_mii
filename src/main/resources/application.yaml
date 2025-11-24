@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: Java Authentication
+  datasource:
+    url: jdbc:mysql://${MYSQL_DB_HOST:localhost}:${MYSQL_DB_PORT:3307}/${MYSQL_DB_NAME:db_java_auth}?useSSL=false&serverTimezone=Asia/Jakarta
+    username: ${MYSQL_DB_USER:root}
+    password: ${MYSQL_DB_PASS:secret}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+server:
+  port: 8082
